@@ -69,6 +69,6 @@ public abstract class myAbstractSpaceship implements Spaceship {
           + "\n\tMaximalSpeed=" + getMaximalSpeed()
           + "\n\tFirePower=" + getFirePower()
           + "\n\tCrewMembers=" + getCrewMembers().size()
-          + "\n\tAnnualMaintenanceCost" + getAnnualMaintenanceCost();
+          + "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
     }
 }
