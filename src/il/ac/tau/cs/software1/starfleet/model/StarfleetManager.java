@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -34,8 +35,18 @@ public class StarfleetManager {
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
 		// TODO (Question 5): implement
-		return null;
-
+		Map<String, Integer> counts = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			String className = ship.getClass().getSimpleName();
+			if (counts.containsKey(className)) {
+				int currentCount = counts.get(className);
+				counts.put(className, currentCount + 1);
+			}
+			else {
+				counts.put(className, 1);
+			}
+		}
+		return counts;
 	}
 
 
