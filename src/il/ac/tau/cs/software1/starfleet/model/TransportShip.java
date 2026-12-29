@@ -49,6 +49,6 @@ public class TransportShip extends myAbstractSpaceship {
 	public String toString() {
 		return super.toString()
 		+ "\n\tCargoCapacity=" + getCargoCapacity()
-		+ "\n\tPassangerCapacity=" + getPassengerCapacity();
+		+ "\n\tPassengerCapacity=" + getPassengerCapacity();
 	}
 }
