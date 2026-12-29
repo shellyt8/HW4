@@ -144,7 +144,37 @@ public class StarfleetManager {
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
 		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> rankCounts = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			for (CrewMember member : ship.getCrewMembers()) {
+				if (member instanceof Officer) {
+					Officer officer = (Officer) member;
+					OfficerRank rank = officer.getRank();
+					if (rankCounts.containsKey(rank)) {
+						rankCounts.put(rank, rankCounts.get(rank) + 1);
+					}
+					else {
+						rankCounts.put(rank, 1);
+					}
+				}
+			}
+		}
+
+		List<Map.Entry<OfficerRank, Integer>> entries = new ArrayList<>(rankCounts.entrySet());
+		Collections.sort(entries, new RankPopComparator());
+		return entries;
+	}
+
+	
+	private static class RankPopComparator implements Comparator<Map.Entry<OfficerRank, Integer>> {
+		@Override
+		public int compare(Map.Entry<OfficerRank, Integer> e1, Map.Entry<OfficerRank, Integer> e2) {
+			int countCmp = Integer.compare(e1.getValue(), e2.getValue());
+			if (countCmp != 0) {
+				return countCmp;
+			}
+			return e1.getKey().compareTo(e2.getKey());
+		}
 	}
 
 
