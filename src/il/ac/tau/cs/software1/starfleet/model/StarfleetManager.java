@@ -1,7 +1,10 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -16,7 +19,14 @@ public class StarfleetManager {
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
 		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> ships = new ArrayList<>(fleet);
+		Collections.sort(ships, new ShipComparator());
+
+		List<String> descriptions = new ArrayList<>();
+		for (Spaceship ship : ships) {
+			descriptions.add(ship.toString());
+		}
+		return descriptions;
 	}
 
 	/**
@@ -98,6 +108,22 @@ public class StarfleetManager {
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
 		// TODO (Question 9): implement
 		return null;
+	}
+
+
+	private static class ShipComparator implements Comparator<Spaceship> {
+		@Override
+		public int compare(Spaceship s1, Spaceship s2) {
+			int fireCmp = Integer.compare(s2.getFirePower(), s1.getFirePower());
+			if (fireCmp != 0) {
+				return fireCmp;
+			}
+			int yearCmp = Integer.compare(s2.getCommissionYear(), s1.getCommissionYear());
+			if (yearCmp != 0) {
+				return yearCmp;
+			}
+			return s1.getName().compareTo(s2.getName());
+		}
 	}
 
 }
