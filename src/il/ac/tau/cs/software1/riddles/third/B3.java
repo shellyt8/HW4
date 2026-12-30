@@ -11,4 +11,9 @@ public class B3 extends A3 {
     public void foo(String s) throws B3 {
         throw this;
     }
+
+    @Override
+    public String getMessage() {
+        return super.s;
+    }
 }
