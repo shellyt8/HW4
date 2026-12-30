@@ -55,7 +55,7 @@ public class StarfleetController {
 			Spaceship ship = ShipFactory.create(form);
 			boolean added = fleet.add(ship);
 			if (!added) {
-				view.showError("The fleet already has a ship named" + form.name);
+				view.showError("The fleet already has a ship named " + form.name);
 			}
 		}
 	}
