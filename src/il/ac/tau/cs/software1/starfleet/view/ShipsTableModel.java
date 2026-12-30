@@ -5,6 +5,9 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
+import il.ac.tau.cs.software1.starfleet.model.CrewMember;
+import il.ac.tau.cs.software1.starfleet.model.Cylon;
+import il.ac.tau.cs.software1.starfleet.model.Officer;
 import il.ac.tau.cs.software1.starfleet.model.Spaceship;
 
 /*
@@ -59,7 +62,7 @@ public class ShipsTableModel extends AbstractTableModel {
 	@Override
 	public int getRowCount() {
 		// TODO (Question 12): implement
-		return 0;
+		return ships.size();
 	}
 
 	// Returns the value that the table shows in the given row and column. The columns are
@@ -67,6 +70,24 @@ public class ShipsTableModel extends AbstractTableModel {
 	@Override
 	public Object getValueAt(int row, int column) {
 		// TODO (Question 12): implement
-		return null;
+		Spaceship ship = ships.get(row);
+		switch (column) {
+		case 0:
+			return ship.getName();
+		case 1:
+			return ship.getClass().getSimpleName();
+		case 2:
+			return ship.getCommissionYear();
+		case 3:
+			return ship.getMaximalSpeed();
+		case 4:
+			return ship.getFirePower();
+		case 5:
+			return ship.getCrewMembers().size();
+		case 6:
+			return ship.getAnnualMaintenanceCost();
+		default:
+			return null;
+		}
 	}
 }
